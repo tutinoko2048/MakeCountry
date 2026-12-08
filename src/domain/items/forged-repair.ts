@@ -37,7 +37,8 @@ world.beforeEvents.playerInteractWithBlock.subscribe(event => {
     event.cancel = true;
     notice(event.player);
 });
-world.beforeEvents.playerItemAttackEntity.subscribe(event => {
+// Not available in every version; the entityHurt handler below covers melee damage.
+world.beforeEvents.playerItemAttackEntity?.subscribe(event => {
     if (!blocked(event.player, event.itemStack)) return;
     event.cancel = true;
     notice(event.player);

@@ -112,7 +112,8 @@ world.beforeEvents.itemUse.subscribe((ev) => {
 });
 
 // Cancel the attack before Fire Aspect, knockback and other hit effects occur.
-world.beforeEvents.playerItemAttackEntity.subscribe((ev) => {
+// Versions without this event fall back to the entityHurt guard below (damage only).
+world.beforeEvents.playerItemAttackEntity?.subscribe((ev) => {
     try {
         if (isEntityAttackDenied(ev.player, ev.target)) ev.cancel = true;
     } catch {
